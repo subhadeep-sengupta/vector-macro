@@ -2,7 +2,7 @@
 macro_rules! avec {
     ($($element:expr), * $(,)?) => {{
         #[allow(unused_mut)]
-        let mut vs = Vec::with_capacity($crate::avec![@COUNT; $($element),*]);
+        let mut vs = Vec::with_capacity($crate::count![@COUNT; $($element),*]);
         $(vs.push($element);)*
         vs
     }};
@@ -14,10 +14,14 @@ macro_rules! avec {
         vs.resize($count, $element);
         vs
     }};
-    (@COUNT; $($element:expr),*) => {
-        <[()]>::len(&[$($crate::avec![@SUBST; $element]),*])
-    };
-    (@SUBST; $_element:expr) => { () };
+}
+#[macro_export]
+#[doc(hidden)]
+macro_rules! count {
+(@COUNT; $($element:expr),*) => {
+    <[()]>::len(&[$($crate::count![@SUBST; $element]),*])
+};
+(@SUBST; $_element:expr) => { () };
 }
 
 #[test]
